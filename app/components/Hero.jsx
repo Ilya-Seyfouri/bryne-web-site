@@ -8,7 +8,7 @@ export function Hero(){
   return (
     <>
       <section className="bg-blue-950 " id="hero">
-        <div className="container pt-30">
+        <div className="container mx-auto pt-30">
           <div
             className="flex items-center w-full mx-auto justify-center pt-50
           "

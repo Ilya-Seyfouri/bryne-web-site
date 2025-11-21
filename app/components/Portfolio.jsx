@@ -473,7 +473,7 @@ export function Portfolio() {
   return (
     <>
       <section id="portfolio" className="scroll-mt-20">
-        <div className="container bg-white/20 pt-20">
+        <div className="container mx-auto bg-white/20 pt-20">
           <div className="flex items-center justify-center ">
             <p className="text-4xl md:text-6xl">Portfolio</p>
           </div>

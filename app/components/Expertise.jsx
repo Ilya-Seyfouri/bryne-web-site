@@ -35,7 +35,7 @@ export function Expertise(){
     return (
       <>
         <section className="pt-15">
-          <div className="container bg-blue-950">
+          <div className="container mx-auto bg-blue-950">
             <div className="md:grid-cols-2 md:flex md:justify-between md:px-30">
               <div>
                 <div className="flex pt-15 items-center justify-start">
