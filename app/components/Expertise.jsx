@@ -36,44 +36,7 @@ export function Expertise(){
       <>
         <section className="pt-15">
           <div className="container mx-auto bg-blue-950">
-            <div className="md:grid-cols-2 md:flex md:justify-between md:px-30">
-              <div>
-                <div className="flex pt-15 items-center justify-start">
-                  <p className="text-white text-center text-3xl md:text-5xl px-4">
-                    Proven Track Record
-                  </p>
-                </div>
-
-                <div className="pt-5 px-4 flex items-center justify-start max-w-sm md:max-w-lg">
-                  <p className="text-white/60 md:text-xl ">
-                    Over two decades of expirence serving Londons commerical
-                    property sector.
-                  </p>
-                </div>
-
-                <div className="px-5 pt-10">
-                  <div className="border-l-3 border-l-white/70 px-4">
-                    <p className="text-5xl text-white md:text-6xl">£2.5B +</p>
-                    <p className="text-white/60 text-sm pt-2">
-                      PROPERTY VALUE SURVEYED
-                    </p>
-                  </div>
-                </div>
-                <div className="px-5 pt-10">
-                  <div className="border-l-3 border-l-white/70 px-4">
-                    <p className="text-5xl text-white md:text-6xl">150 +</p>
-                    <p className="text-white/60 text-sm pt-2">ACTIVE CLIENTS</p>
-                  </div>
-                </div>
-                <div className="px-5 pt-10">
-                  <div className="border-l-3 border-l-white/70 px-4">
-                    <p className="text-5xl text-white md:text-6xl">RICS</p>
-                    <p className="text-white/60 text-sm pt-2">
-                      REGULATED PRACTICE
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="md:grid-cols-2 md:flex md:justify-center md:px-30">
               <div>
                 <div className="lg:col-span-3 px-8 pt-15">
                   <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 md:p-12">
