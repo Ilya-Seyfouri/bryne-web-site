@@ -12,7 +12,6 @@ export default function Home() {
     <Header/>
     <Hero/>
     <About/>
-    <Expertise/>
     <Portfolio/>
     <Services/>
     <Footer2/>

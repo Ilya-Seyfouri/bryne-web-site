@@ -428,22 +428,8 @@ const commercialGroups = [
   },
 ];
 
-export function Portfolio() {
-  const [isCommercial, setIsCommercial] = useState(false);
-  const [selectedGroup, setSelectedGroup] = useState(null);
-  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
+const PortfolioSection = ({ title, groups }) => {
   const scrollRef = useRef(null);
-
-  const closePopup = () => {
-    setSelectedGroup(null);
-    setCurrentPhotoIndex(0);
-  };
-
-  const paginate = (newDirection) => {
-    setDirection(newDirection);
-    setCurrentPhotoIndex((prev) => prev + newDirection);
-  };
 
   const scroll = (direction) => {
     if (scrollRef.current) {
@@ -453,6 +439,85 @@ export function Portfolio() {
         behavior: "smooth",
       });
     }
+  };
+
+  return (
+    <div className="mb-20">
+      {/* Simple Clean Title */}
+      <div className="mb-8 px-20 md:px-30">
+        <div className="pl-4">
+          <h3 className="text-3xl md:text-4xl font-semibold text-blue-950 border-l-4 border-blue-600 pl-4">
+            {title}
+          </h3>
+        </div>
+      </div>
+
+      <div className="relative px-20 md:px-30">
+        {/* Left Navigation Button - Desktop Only */}
+        <button
+          onClick={() => scroll("left")}
+          className="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 text-black rounded-full p-4 shadow-lg transition-all"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+        </button>
+
+        {/* Right Navigation Button - Desktop Only */}
+        <button
+          onClick={() => scroll("right")}
+          className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 text-black rounded-full p-4 shadow-lg transition-all"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+
+        <div ref={scrollRef} className="overflow-x-auto scrollbar-hide">
+          <div className="flex gap-4 md:gap-8 px-4">
+            {groups.map((group) => (
+              <PortfolioCard key={group.id} group={group} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PortfolioCard = ({ group }) => {
+  const [selectedGroup, setSelectedGroup] = useState(null);
+  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const closePopup = () => {
+    setSelectedGroup(null);
+    setCurrentPhotoIndex(0);
+  };
+
+  const paginate = (newDirection) => {
+    setDirection(newDirection);
+    setCurrentPhotoIndex((prev) => prev + newDirection);
   };
 
   const slideVariants = {
@@ -472,121 +537,31 @@ export function Portfolio() {
 
   return (
     <>
-      <section id="portfolio" className="scroll-mt-20">
-        <div className="container mx-auto bg-white/20 pt-20">
-          <div className="flex items-center justify-center ">
-            <p className="text-4xl md:text-6xl">Portfolio</p>
-          </div>
-
-          <div className="flex items-center justify-center pt-4">
-            <p className="text-xl md:text-2xl">Browse our Recent Projects</p>
-          </div>
-
-          <div className="flex justify-center items-center pt-10">
-            <div className="px-6 py-2 rounded-3xl">
-              <button
-                className={twMerge(
-                  "px-6 md:py-3 md:px-8 md:text-lg py-2 rounded-3xl bg-white text-black",
-                  isCommercial && "bg-blue-950 text-white"
-                )}
-                onClick={() => setIsCommercial(true)}
-              >
-                Commercial
-              </button>
-
-              <button
-                className={twMerge(
-                  "px-6 py-2 md:py-3 md:px-8 md:text-lg  rounded-3xl",
-                  !isCommercial
-                    ? "bg-blue-950 text-white"
-                    : "bg-white text-black"
-                )}
-                onClick={() => setIsCommercial(false)}
-              >
-                Residential
-              </button>
-            </div>
-          </div>
-
-          <div className="pt-10 px-20 md:px-30 relative">
-            {/* Left Navigation Button - Desktop Only */}
-            <button
-              onClick={() => scroll("left")}
-              className="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 text-black rounded-full p-4 shadow-lg transition-all"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-
-            {/* Right Navigation Button - Desktop Only */}
-            <button
-              onClick={() => scroll("right")}
-              className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 text-black rounded-full p-4 shadow-lg transition-all"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
-
-            <div ref={scrollRef} className="overflow-x-auto scrollbar-hide">
-              <div className="flex gap-4 md:gap-8 px-4">
-                {(isCommercial ? commercialGroups : residentialGroups).map(
-                  (group) => (
-                    <motion.div
-                      key={group.id}
-                      className="flex-shrink-0 w-[300px] md:w-[400px] cursor-pointer"
-                      onClick={() => setSelectedGroup(group)}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="relative h-[400px] md:h-[500px] rounded-lg overflow-hidden">
-                        <Image
-                          src={group.photos[0]}
-                          alt={group.title}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 300px, 400px"
-                          priority={group.id <= 3}
-                        />
-                      </div>
-                      <div className="mt-3 space-y-1">
-                        <p className="text-sm text-gray-500 uppercase tracking-wide">
-                          {group.category}
-                        </p>
-                        <h3 className="text-xl font-semibold">{group.title}</h3>
-                        <p className="text-sm text-gray-600">{group.desc}</p>
-                      </div>
-                    </motion.div>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
+      <motion.div
+        className="flex-shrink-0 w-[300px] md:w-[400px] cursor-pointer"
+        onClick={() => setSelectedGroup(group)}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        transition={{ duration: 0.2 }}
+      >
+        <div className="relative h-[400px] md:h-[500px] rounded-lg overflow-hidden">
+          <Image
+            src={group.photos[0]}
+            alt={group.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 300px, 400px"
+            priority={group.id <= 3}
+          />
         </div>
-        <div className="pb-20"></div>
-      </section>
+        <div className="mt-3 space-y-1">
+          <p className="text-sm text-gray-500 uppercase tracking-wide">
+            {group.category}
+          </p>
+          <h3 className="text-xl font-semibold">{group.title}</h3>
+          <p className="text-sm text-gray-600">{group.desc}</p>
+        </div>
+      </motion.div>
 
       {/* Popup Modal */}
       <AnimatePresence>
@@ -709,7 +684,7 @@ export function Portfolio() {
                         "relative w-20 h-20 flex-shrink-0 rounded cursor-pointer overflow-hidden border-2 transition-all",
                         currentPhotoIndex === index
                           ? "border-blue-500"
-                          : "border-transparent opacity-60 hover:opacity-100"
+                          : "border-transparent opacity-60 hover:opacity-100",
                       )}
                     >
                       <Image
@@ -727,6 +702,31 @@ export function Portfolio() {
           </motion.div>
         )}
       </AnimatePresence>
+    </>
+  );
+};
+
+export function Portfolio() {
+  return (
+    <>
+      <section id="portfolio" className="scroll-mt-20">
+        <div className="container mx-auto bg-white/20 pt-20">
+          <div className="flex items-center justify-center">
+            <p className="text-4xl md:text-6xl">Portfolio</p>
+          </div>
+
+          <div className="flex items-center justify-center pt-4 pb-12">
+            <p className="text-xl md:text-2xl">Browse our Recent Projects</p>
+          </div>
+
+          {/* Residential Section */}
+          <PortfolioSection title="Residential" groups={residentialGroups} />
+
+          {/* Commercial Section */}
+          <PortfolioSection title="Commercial" groups={commercialGroups} />
+        </div>
+        <div className="pb-20"></div>
+      </section>
 
       <style jsx>{`
         .scrollbar-hide::-webkit-scrollbar {

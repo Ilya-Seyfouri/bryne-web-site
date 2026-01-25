@@ -32,9 +32,12 @@ export function About() {
             <div className="pt-4">
               <Image src={lol} alt="logo" height={150} width={150} />
             </div>
+
+            <div className="border-b-4 pt-5 opacity-50 border-gray-300 px-190 max-w-full w-full"></div>
           </div>
         </div>
       </div>
     </section>
   );
 }
+ 
